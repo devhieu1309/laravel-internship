@@ -1,0 +1,75 @@
+/* Layout: fixed sidebar on desktop, collapsible on mobile */
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.sidebar {
+    min-width: 240px;
+    max-width: 260px;
+}
+
+.sidebar .nav-link {
+    color: rgba(0, 0, 0, 0.85);
+}
+
+.sidebar .nav-link.active {
+    background: rgba(13, 110, 253, 0.1);
+    font-weight: 600;
+    border-radius: 0.375rem;
+    color: #0d6efd;
+}
+
+main {
+    width: 100%;
+}
+
+/* content area takes remaining space */
+.content-area {
+    flex: 1 1 auto;
+    padding: 1.5rem;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar {
+        position: fixed;
+        top: 56px;
+        /* navbar height */
+        bottom: 0;
+        left: -300px;
+        transition: left 0.25s ease-in-out;
+        z-index: 1040;
+        background: #fff;
+        padding-top: 1rem;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .overlay {
+        position: fixed;
+        inset: 56px 0 0 0;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 1030;
+    }
+}
+
+@media (max-width: 575.98px) {
+    main {
+        padding: 1rem !important;
+    }
+
+    .module-content .d-flex.flex-wrap.align-items-center > .btn {
+        width: 100%;
+    }
+
+    .module-content .card {
+        margin-bottom: 1rem;
+    }
+
+    .module-content h2 {
+        font-size: 1.35rem;
+    }
+}
